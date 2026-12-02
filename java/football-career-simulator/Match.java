@@ -296,25 +296,38 @@ class MatchDay{
 
                 // 1. Collect all players from the scoring team
                 List <Tracker> eligibleScorers = new ArrayList<>();
+                List <Tracker> eligibleAssisters = new ArrayList<>();
 
                 for (Tracker player : track) {
                     // If a player in the track array, is in the scoring team, then add that player to the eligibleScorers list
                     if (player.getClub().equals(scoringTeam)) {
                         eligibleScorers.add(player);
                     }
+                    
                 }
-
-                // 2. Pick ONE random player from that team to score
 
                 /* To pick one random player from that list at random, first check if list is not empty if not
                 then using the .nextInt() method of random, choose a random interger based on the size of the list 
                 */
                 if (!eligibleScorers.isEmpty()) {
                     Tracker scorer = eligibleScorers.get(rand.nextInt(eligibleScorers.size()));
-                    
+                    Tracker assister = eligibleAssisters.get(rand.nextInt(eligibleAssisters.size()));
+
                     for (int i = 0; i < track.length; i++){
                         if (track[i] == scorer){
                             matchGoals[i]++;
+                            break;
+                        }
+                        if (track[i].getClub().equals(scoringTeam) && track[i] != scorer){
+                            eligibleAssisters.add(track[i]);
+                        }
+
+                    }
+
+                    // add player assist - prototype 1
+                    for (int i = 0; i < track.length; i++){
+                        if (track[i] == assister){
+                            matchAssists[i]++;
                             break;
                         }
 
@@ -355,7 +368,7 @@ class MatchDay{
 
             // record player statistics after every match
             for (int i = 0; i < track.length; i++){
-                track[i].playMatch(matchGoals[i], 0, 7.0);
+                track[i].playMatch(matchGoals[i], matchAssists[i], 7.0);
             }
             
         }
