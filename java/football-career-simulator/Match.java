@@ -311,26 +311,28 @@ class MatchDay{
                 */
                 if (!eligibleScorers.isEmpty()) {
                     Tracker scorer = eligibleScorers.get(rand.nextInt(eligibleScorers.size()));
-                    Tracker assister = eligibleAssisters.get(rand.nextInt(eligibleAssisters.size()));
 
                     for (int i = 0; i < track.length; i++){
                         if (track[i] == scorer){
                             matchGoals[i]++;
                             break;
                         }
-                        if (track[i].getClub().equals(scoringTeam) && track[i] != scorer){
-                            eligibleAssisters.add(track[i]);
-                        }
-
                     }
 
-                    // add player assist - prototype 1
-                    for (int i = 0; i < track.length; i++){
-                        if (track[i] == assister){
-                            matchAssists[i]++;
-                            break;
+                    for (Tracker track1 : track) {
+                        if (track1.getClub().equals(scoringTeam) && track1 != scorer) {
+                            eligibleAssisters.add(track1);
                         }
+                    }
 
+                    for (int i = 0; i < track.length; i++) {
+                        if (!eligibleAssisters.isEmpty()){
+                            Tracker assister = eligibleAssisters.get(rand.nextInt(eligibleAssisters.size()));
+                            if (track[i] == assister){
+                                matchAssists[i]++;
+                                break;
+                            }
+                        }
                     }
 
                     System.out.println(minute + "' - Goal! " + scorer.getName() + " (" + scoringTeam + ") "
