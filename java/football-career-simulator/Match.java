@@ -261,7 +261,7 @@ class MatchDay{
         System.out.println("And its show Time! " + this.homeTeam + " vs " + this.awayTeam + "\n");
 
 
-        // Array Object of player - so as to be able to iclude goal scorers 
+        // Array Object of player - so as to be able to include goal scorers 
         Tracker[] track = new Tracker[4];
         track[0] = new Tracker("Anthony", "LW", "Leeds", 21, 77, 78, 78, 80);
         track[1] = new Tracker("Williams", "LW", "Leeds", 29, 97, 78, 78, 80);
@@ -325,15 +325,19 @@ class MatchDay{
                         }
                     }
 
-                    for (int i = 0; i < track.length; i++) {
-                        if (!eligibleAssisters.isEmpty()){
-                            Tracker assister = eligibleAssisters.get(rand.nextInt(eligibleAssisters.size()));
+                    if (!eligibleAssisters.isEmpty()){
+                        Tracker assister = eligibleAssisters.get(rand.nextInt(eligibleAssisters.size()));
+
+                        for (int i = 0; i < track.length; i++) {
+                            
                             if (track[i] == assister){
                                 matchAssists[i]++;
                                 break;
                             }
+                            
                         }
                     }
+                        
 
                     System.out.println(minute + "' - Goal! " + scorer.getName() + " (" + scoringTeam + ") "
                         + this.homeTeam + " " + this.homeTeamScore + " - "
@@ -369,18 +373,26 @@ class MatchDay{
             }
 
             // record player statistics after every match
-            for (int i = 0; i < track.length; i++){
-                track[i].playMatch(matchGoals[i], matchAssists[i], 7.0);
-            }
+            
             
         }
+        for (int i = 0; i < track.length; i++){
+            track[i].playMatch(matchGoals[i], matchAssists[i], 7.0);
+        }
+        for (Tracker player : track) {
+            player.displaySeasonStats();
+        }
 
-    System.out.println("\n=== FULL TIME ===");
-    System.out.println("Final Score: " + this.homeTeam + " " + this.homeTeamScore + " - " + this.awayTeamScore + " " + this.awayTeam);
+        
+    
+        System.out.println("\n=== FULL TIME ===");
+        System.out.println("Final Score: " + this.homeTeam + " " + this.homeTeamScore + " - " + this.awayTeamScore + " " + this.awayTeam);
+    }
+
+
 }
 
 
-}
 public class Match {
     public static void main(String[] args){
 
