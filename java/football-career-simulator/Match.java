@@ -258,6 +258,9 @@ class MatchDay{
 
     public void simulateMatch() {
 
+        this.homeTeamScore = 0;
+        this.awayTeamScore = 0;
+
         System.out.println("=========And its show Time!========= " + this.homeTeam + " vs " + this.awayTeam + "\n");
 
 
@@ -406,7 +409,7 @@ public class Match {
 
         MatchDay day2 = new MatchDay("Hull", "Brentford", 0, 0, 
         90);
-        day2.simulateMatch();
+        match.simulateMatch();
 
     }
 }
