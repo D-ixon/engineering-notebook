@@ -258,7 +258,7 @@ class MatchDay{
 
     public void simulateMatch() {
 
-        System.out.println("And its show Time! " + this.homeTeam + " vs " + this.awayTeam + "\n");
+        System.out.println("=========And its show Time!========= " + this.homeTeam + " vs " + this.awayTeam + "\n");
 
 
         // Array Object of player - so as to be able to include goal scorers 
@@ -371,22 +371,26 @@ class MatchDay{
                 System.out.println("\n--- HALF TIME: " + this.homeTeam + " " + this.homeTeamScore + " - "
                         + this.awayTeamScore + " " + this.awayTeam + " ---\n");
             }
-
-            // record player statistics after every match
-            
             
         }
+
         for (int i = 0; i < track.length; i++){
             track[i].playMatch(matchGoals[i], matchAssists[i], 7.0);
         }
         for (Tracker player : track) {
             player.displaySeasonStats();
         }
-
-        
     
-        System.out.println("\n=== FULL TIME ===");
+        System.out.println("\n=========== FULL TIME ===========");
         System.out.println("Final Score: " + this.homeTeam + " " + this.homeTeamScore + " - " + this.awayTeamScore + " " + this.awayTeam);
+
+        if (this.homeTeamScore > this.awayTeamScore) {
+            System.out.println("\nA wonderful home win " + this.homeTeam + "\n");
+        }else if(this.homeTeamScore < this.awayTeamScore){
+            System.out.println("\nAnd they snatch the win away from home " + this.awayTeam + "\n");
+        }else{
+            System.out.println("\nAnd it ends in a Draw\n");
+        }
     }
 
 
@@ -396,7 +400,12 @@ class MatchDay{
 public class Match {
     public static void main(String[] args){
 
-        MatchDay match = new MatchDay("Leeds", "Spurs", 0, 0, 90);
+        MatchDay match = new MatchDay("Leeds", "Spurs", 0, 0, 
+        90);
+        match.simulateMatch();
+
+        MatchDay day2 = new MatchDay("Hull", "Brentford", 0, 0, 
+        90);
         match.simulateMatch();
 
     }
