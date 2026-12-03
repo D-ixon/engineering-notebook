@@ -409,7 +409,7 @@ public class Match {
 
         MatchDay day2 = new MatchDay("Hull", "Brentford", 0, 0, 
         90);
-        match.simulateMatch();
+        day2.simulateMatch();
 
     }
 }
