@@ -7,6 +7,7 @@ PORT = 5000
 # Create a TCP socket
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
+# Set socket options to allow reuse of the address
 server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 
 # Associate the socket with an address and port
