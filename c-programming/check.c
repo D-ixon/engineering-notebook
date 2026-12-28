@@ -7,8 +7,22 @@
 
 int permissions = READ | WRITE;
 
+void checkers();
+
 int main(){
 
+    int reg = 8;
+    int n = 2;
+
+    printf("%d\n", reg |= (1U << n));
+    printf("%d\n", reg &= ~(1U << n));
+    printf("%d\n", reg ^= (1U << n));
+    
+    if (reg & (1U << n)){}
+
+}
+
+void checkers(){
     if (permissions & READ){
         printf("Read allowed\n");
     }
